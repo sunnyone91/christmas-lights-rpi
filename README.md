@@ -9,7 +9,11 @@ can follow the beat of music picked up by a USB microphone (or run on their own 
 | --- | --- |
 | `tree_music.py` | Main program: runs the light patterns, synced to music by default |
 | `tree_audio.py` | Microphone listener + tempo/beat detector used by `tree_music.py` |
-| `tree-lights.service` | systemd unit for running `tree_music.py` at boot |
+| `tree-lights.service` | systemd unit template for running `tree_music.py` at boot |
+| `install-service.sh` | Generates and installs `tree-lights.service` for this checkout's path |
+| `update.sh` | Pulls `origin/main`, updates dependencies, and restarts the lights |
+| `tree-lights-update.service`, `tree-lights-update.timer` | systemd units for polling GitHub |
+| `install-updater.sh` | Installs the auto-update timer and sudoers rule |
 | `sample_scripts/` | Small standalone experiments (LED tests, pattern prototypes) |
 | `audio_samples/` | WAV recordings for testing beat detection without hardware |
 | `requirements.txt` | Python dependencies |
@@ -80,3 +84,36 @@ sudo ./install-service.sh
 The script writes the unit to `/etc/systemd/system/`, reloads systemd, and
 enables and restarts the service. Re-run it if you move the repo. Use
 `./install-service.sh --render` to preview the generated unit without installing.
+
+## Automatic updates
+
+`update.sh` runs `git fetch origin main` and, if there are new commits,
+fast-forwards the checkout, reinstalls `requirements.txt` if it changed, and
+either restarts `tree-lights.service` or re-runs `install-service.sh` if the
+unit file changed.
+
+Install the updater (run once on the Pi):
+
+```bash
+sudo ./install-updater.sh
+```
+
+This installs:
+
+- `christmas-lights-update.service` and `christmas-lights-update.timer` in
+  `/etc/systemd/system/` — polls GitHub every 2 minutes
+- `/etc/sudoers.d/christmas-lights-update` — lets the updater restart
+  `tree-lights.service` (or re-run `install-service.sh`) without a password
+
+Useful commands:
+
+```bash
+systemctl list-timers christmas-lights-update.timer
+journalctl -u christmas-lights-update.service -n 20 --no-pager
+./update.sh                          # check/apply an update right now
+./install-updater.sh --render        # preview generated unit/sudoers files
+```
+
+Note: `update.sh` only fast-forwards, so avoid editing tracked files directly on
+the Pi. Re-run `sudo ./install-updater.sh` if the update timer/unit templates
+change.

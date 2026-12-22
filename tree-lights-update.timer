@@ -1,0 +1,10 @@
+[Unit]
+Description=Poll GitHub for christmas-lights updates
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=christmas-lights-update.service
+
+[Install]
+WantedBy=timers.target

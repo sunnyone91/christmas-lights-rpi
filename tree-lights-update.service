@@ -1,0 +1,9 @@
+[Unit]
+Description=Update christmas-lights from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@REPO_USER@
+ExecStart="@REPO_DIR@/update.sh"
