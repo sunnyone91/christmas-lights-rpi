@@ -38,7 +38,7 @@ python3 -m venv .venv
 Packages installed (see `requirements.txt`):
 
 - `numpy` — audio analysis in `tree_audio.py`
-- `rpi_ws281x==5.0.0` — LED strip driver
+- `rpi_ws281x==5.0.0` — LED strip driver (Linux/Raspberry Pi only; skipped on macOS/Windows by a platform marker in `requirements.txt`)
 
 ## Running
 
