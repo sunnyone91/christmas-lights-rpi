@@ -1,0 +1,63 @@
+# Christmas Lights (Raspberry Pi)
+
+Addressable Christmas tree lights driven from a Raspberry Pi, with patterns that
+can follow the beat of music picked up by a USB microphone (or run on their own timers).
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `tree_music.py` | Main program: runs the light patterns, synced to music by default |
+| `tree_audio.py` | Microphone listener + tempo/beat detector used by `tree_music.py` |
+| `tree-lights.service` | systemd unit for running `tree_music.py` at boot |
+| `sample_scripts/` | Small standalone experiments (LED tests, pattern prototypes) |
+| `audio_samples/` | WAV recordings for testing beat detection without hardware |
+| `requirements.txt` | Python dependencies |
+
+The `leds/` directory on the Pi is the Python virtual environment and is **not**
+tracked in git.
+
+## Hardware
+
+- Raspberry Pi with a WS2811/WS2812 LED strip (default: 148 LEDs on GPIO 18)
+- USB microphone for music sync
+
+Pin, LED count, brightness and other settings are constants at the top of
+`tree_music.py` and `tree_audio.py`.
+
+## Setup on the Pi
+
+Run from the home directory (the service file assumes `/home/sunnyone91`; adjust
+if your user/path differs):
+
+```bash
+python3 -m venv --system-site-packages leds
+leds/bin/pip install -r requirements.txt
+```
+
+## Running
+
+```bash
+# Normal: patterns follow the music
+sudo leds/bin/python tree_music.py
+
+# Print tempo, loudness and beats for debugging
+sudo leds/bin/python tree_music.py --debug
+
+# Ignore the mic; patterns run on their own timers
+sudo leds/bin/python tree_music.py --no-music
+```
+
+Test beat detection on a recording (no LEDs needed):
+
+```bash
+python3 tree_audio.py audio_samples/test44.wav
+```
+
+## Run at boot (systemd)
+
+```bash
+sudo cp tree-lights.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now tree-lights.service
+```

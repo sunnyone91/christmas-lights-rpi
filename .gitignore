@@ -1,0 +1,15 @@
+# Python virtual environments (the Pi's venv lives in leds/)
+leds/
+.venv/
+venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Editors / OS noise
+*.swp
+*~

@@ -1,0 +1,4 @@
+# Normalize line endings for text files; keep sample audio untouched
+* text=auto
+*.wav binary
+*.service text eol=lf
