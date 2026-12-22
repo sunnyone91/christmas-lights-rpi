@@ -4,7 +4,7 @@ After=sound.target
 
 [Service]
 # This checkout's path is filled in by install-service.sh
-WorkingDirectory="@REPO_DIR@"
+WorkingDirectory=@REPO_DIR@
 # give the USB mic a few seconds to appear after boot
 ExecStartPre=/bin/sleep 10
 ExecStart="@REPO_DIR@/.venv/bin/python" "@REPO_DIR@/tree_music.py"
