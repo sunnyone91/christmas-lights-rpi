@@ -1,4 +1,5 @@
 # Python packages needed to run the lights (install into .venv)
 numpy
+pyaudio
 # LED driver: Raspberry Pi / Linux only, cannot build on macOS or Windows
 rpi_ws281x==5.0.0; sys_platform == "linux"

@@ -27,17 +27,26 @@ Pin, LED count, brightness and other settings are constants at the top of
 
 ## Setup on the Pi
 
-Run from the home directory (the service file assumes `/home/sunnyone91`; adjust
-if your user/path differs):
+Install the system packages first (Raspberry Pi OS):
 
 ```bash
+sudo apt update
+sudo apt install -y git python3-venv libopenblas0 libportaudio2
+```
+
+Then clone the repo and create the virtual environment:
+
+```bash
+git clone https://github.com/sunnyone91/christmas-lights-rpi.git
+cd christmas-lights-rpi
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
 Packages installed (see `requirements.txt`):
 
-- `numpy` — audio analysis in `tree_audio.py`
+- `numpy` — audio analysis in `tree_audio.py` (needs `libopenblas0`)
+- `pyaudio` — microphone input (needs `libportaudio2`)
 - `rpi_ws281x==5.0.0` — LED strip driver (Linux/Raspberry Pi only; skipped on macOS/Windows by a platform marker in `requirements.txt`)
 
 ## Running
