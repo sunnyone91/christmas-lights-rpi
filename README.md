@@ -61,8 +61,13 @@ python3 tree_audio.py audio_samples/test44.wav
 
 ## Run at boot (systemd)
 
+`tree-lights.service` is a template: the `@REPO_DIR@` placeholder is filled in
+with this checkout's path, so the repo can live anywhere. Install it with:
+
 ```bash
-sudo cp tree-lights.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now tree-lights.service
+sudo ./install-service.sh
 ```
+
+The script writes the unit to `/etc/systemd/system/`, reloads systemd, and
+enables and restarts the service. Re-run it if you move the repo. Use
+`./install-service.sh --render` to preview the generated unit without installing.
