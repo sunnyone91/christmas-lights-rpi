@@ -2,8 +2,8 @@
 """beat_color.py - the whole tree is one solid colour that changes on every beat.
 
 A simple test of the beat detection: each beat = the next colour.
-Run:    sudo leds/bin/python beat_color.py
-Debug:  sudo leds/bin/python beat_color.py --debug   (prints loudness, delay and beats)
+Run:    sudo .venv/bin/python beat_color.py
+Debug:  sudo .venv/bin/python beat_color.py --debug   (prints loudness, delay and beats)
 """
 import time
 from rpi_ws281x import PixelStrip, Color, ws

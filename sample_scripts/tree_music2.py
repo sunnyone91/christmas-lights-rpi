@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """tree_music.py - your four tree patterns, moving on the beat of the music.
 
-Run:    sudo leds/bin/python tree_music.py
-Debug:  sudo leds/bin/python tree_music.py --debug      (prints tempo, loudness and beats)
-No mic: sudo leds/bin/python tree_music.py --no-music   (patterns on their own timers)
-Strobe: sudo leds/bin/python tree_music.py --strobe     (strobe only; add --no-music to time it)
+Run:    sudo .venv/bin/python tree_music.py
+Debug:  sudo .venv/bin/python tree_music.py --debug      (prints tempo, loudness and beats)
+No mic: sudo .venv/bin/python tree_music.py --no-music   (patterns on their own timers)
+Strobe: sudo .venv/bin/python tree_music.py --strobe     (strobe only; add --no-music to time it)
 
 Needs tree_audio.py in the same folder (all the listening settings are there).
 With music playing the patterns move on the beat; it takes ~5 s to lock on to a song.

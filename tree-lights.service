@@ -6,7 +6,7 @@ After=sound.target
 WorkingDirectory=/home/sunnyone91
 # give the USB mic a few seconds to appear after boot
 ExecStartPre=/bin/sleep 10
-ExecStart=/home/sunnyone91/leds/bin/python /home/sunnyone91/tree_music.py
+ExecStart=/home/sunnyone91/.venv/bin/python /home/sunnyone91/tree_music.py
 Environment=PYTHONUNBUFFERED=1
 User=root
 Restart=always

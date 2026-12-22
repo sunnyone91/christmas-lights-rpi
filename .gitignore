@@ -1,5 +1,4 @@
-# Python virtual environments (the Pi's venv lives in leds/)
-leds/
+# Python virtual environments (the Pi's venv lives in .venv/)
 .venv/
 venv/
 

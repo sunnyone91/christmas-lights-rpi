@@ -14,7 +14,7 @@ can follow the beat of music picked up by a USB microphone (or run on their own 
 | `audio_samples/` | WAV recordings for testing beat detection without hardware |
 | `requirements.txt` | Python dependencies |
 
-The `leds/` directory on the Pi is the Python virtual environment and is **not**
+The `.venv/` directory on the Pi is the Python virtual environment and is **not**
 tracked in git.
 
 ## Hardware
@@ -31,21 +31,26 @@ Run from the home directory (the service file assumes `/home/sunnyone91`; adjust
 if your user/path differs):
 
 ```bash
-python3 -m venv --system-site-packages leds
-leds/bin/pip install -r requirements.txt
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
+
+Packages installed (see `requirements.txt`):
+
+- `numpy` — audio analysis in `tree_audio.py`
+- `rpi_ws281x==5.0.0` — LED strip driver
 
 ## Running
 
 ```bash
 # Normal: patterns follow the music
-sudo leds/bin/python tree_music.py
+sudo .venv/bin/python tree_music.py
 
 # Print tempo, loudness and beats for debugging
-sudo leds/bin/python tree_music.py --debug
+sudo .venv/bin/python tree_music.py --debug
 
 # Ignore the mic; patterns run on their own timers
-sudo leds/bin/python tree_music.py --no-music
+sudo .venv/bin/python tree_music.py --no-music
 ```
 
 Test beat detection on a recording (no LEDs needed):
