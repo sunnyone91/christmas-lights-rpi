@@ -9,7 +9,7 @@ Needs tree_audio.py in the same folder (all the listening settings are there).
 With music playing the patterns move on the beat; it takes ~5 s to lock on to a song.
 With no beat for a few seconds they fall back to the original timed behaviour.
 """
-import signal, sys, time
+import random, signal, sys, time
 from rpi_ws281x import PixelStrip, Color, ws
 from tree_audio import Audio   # music settings live in tree_audio.py
 
@@ -58,6 +58,10 @@ WARM_IDLE_SECONDS = 4.0          # with no music: seconds per colour glide (high
 # Other options:  [CREAM, WARM_WHITE, AMBER_GOLD, WARM_WHITE]   (one cycle per bar, 3 tones)
 WARM_SEQUENCE = [CREAM, AMBER_GOLD]
 PALETTE = [RED, GREEN, GOLD, BLUE, WARM]
+
+# Twinkle: each beat lights a new random set of LEDs in festive colours, like fairy lights.
+TWINKLE_COLOURS = [RED, GREEN, GOLD, WARM_WHITE, BLUE]
+TWINKLE_FRACTION = 0.25          # share of the string lit on each beat
 
 
 class NoMusic:
@@ -143,7 +147,19 @@ def warm(duration):
             shown = current
         time.sleep(0.015)
 
-PATTERNS = [alternate, multicolor, warm]
+def twinkle(duration):
+    """A random quarter of the tree lights up in festive colours on every beat;
+    a fresh set replaces it each time, like fairy lights twinkling in the branches."""
+    end = time.time() + duration
+    lit = max(1, int(NUM_LEDS * TWINKLE_FRACTION))
+    while time.time() < end:
+        colours = [OFF] * NUM_LEDS
+        for i in random.sample(range(NUM_LEDS), lit):
+            colours[i] = random.choice(TWINKLE_COLOURS)
+        show(colours)
+        wait_for_beat(0.8)
+
+PATTERNS = [alternate, multicolor, warm, twinkle]
 
 def _stop(*_):
     raise KeyboardInterrupt        # "systemctl stop" turns the lights off just like Ctrl+C
